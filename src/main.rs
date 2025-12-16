@@ -8,6 +8,8 @@ mod panes;
 
 use panes::Panes;
 
+use crate::models::app::Request;
+
 #[derive(Debug, Clone)]
 enum Message {
     PaneDragged(pane_grid::DragEvent),
@@ -22,12 +24,14 @@ enum Screen {
 struct State {
     screen: Screen,
     panes: pane_grid::State<Panes>,
+    requests: Vec<Request>,
 }
 
 impl Default for State {
     fn default() -> Self {
         Self {
             screen: Screen::Home,
+            requests: Vec::new(),
             panes: pane_grid::State::with_configuration(Configuration::Split {
                 axis: pane_grid::Axis::Vertical,
                 ratio: 0.3,
