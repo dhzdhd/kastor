@@ -45,21 +45,26 @@ enum HttpHeader {
 }
 
 struct HttpData {
-    method: HttpMethod,
-    params: HttpParam,
-    headers: HttpHeader,
-    auth: HttpAuth,
-    body: HttpBody,
+    pub method: HttpMethod,
+    pub params: HttpParam,
+    pub headers: HttpHeader,
+    pub auth: HttpAuth,
+    pub body: HttpBody,
 }
 
-enum HttpAuth {}
+enum HttpAuth {
+    NoAuth,
+    Basic(String, String),
+    ApiKey(String, String),
+    OAuth2(String, String, String),
+}
 
 struct FolderData {
-    id: String,
-    name: String,
-    description: String,
-    headers: HttpHeader,
-    variables: Vec<Variable>,
+    pub id: String,
+    pub name: String,
+    pub description: String,
+    pub headers: HttpHeader,
+    pub variables: Vec<Variable>,
 }
 
 pub enum RequestType {
@@ -68,11 +73,11 @@ pub enum RequestType {
 }
 
 pub struct Request {
-    parent: Option<String>,
-    name: String,
-    description: String,
-    url: String,
-    created_at: NaiveDateTime,
-    updated_at: NaiveDateTime,
-    req_type: RequestType,
+    pub parent: Option<String>,
+    pub name: String,
+    pub description: String,
+    pub url: String,
+    pub created_at: NaiveDateTime,
+    pub updated_at: NaiveDateTime,
+    pub req_type: RequestType,
 }
